@@ -2,7 +2,7 @@ import sys
 import numpy as np
 import sounddevice as sd
 from PyQt5.QtWidgets import (
-    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QComboBox, QLabel, QSizePolicy
+    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QComboBox, QLabel, QSizePolicy, QGroupBox
 )
 from PyQt5.QtCore import Qt, QTimer
 import pyqtgraph as pg
@@ -72,17 +72,63 @@ class SineApp(QWidget):
         self.stream = None
 
         # --- Content Box For Filters etc --- 
-        content = QHBoxLayout()
-        content_widget = QWidget()
-        content_widget.setLayout(content)
-        main_layout.addWidget(content_widget)
-    
+        content1 = QHBoxLayout()
+        content1_widget = QWidget()
+        content1_widget.setLayout(content1)
+        main_layout.addWidget(content1_widget)
+        
         wav_layout = QVBoxLayout()
         wav_label = QLabel("Waveform")
+        wav_label.setMaximumHeight(40)
+        wav_label.setAlignment(Qt.AlignCenter)
+        wav_box = QGroupBox()
+        wav_layout.addWidget(wav_label)
+        wav_layout.addWidget(wav_box)
         wav_container = QWidget()
+        wav_container.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         wav_container.setLayout(wav_layout)
-        content.addWidget(wav_container)
+        content1.addWidget(wav_container)
     
+        env_layout = QVBoxLayout()
+        env_label = QLabel("Envelope")
+        env_label.setMaximumHeight(40)
+        env_label.setAlignment(Qt.AlignCenter)
+        env_box = QGroupBox()
+        env_layout.addWidget(env_label)
+        env_layout.addWidget(env_box)
+        env_container = QWidget()
+        env_container.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        env_container.setLayout(env_layout)
+        content1.addWidget(env_container)
+    
+        content2 = QHBoxLayout()
+        content2_widget = QWidget()
+        content2_widget.setLayout(content2)
+        main_layout.addWidget(content2_widget)
+    
+        flt_layout = QVBoxLayout()
+        flt_label = QLabel("Filtering")
+        flt_label.setMaximumHeight(40)
+        flt_label.setAlignment(Qt.AlignCenter)
+        flt_box = QGroupBox()
+        flt_layout.addWidget(flt_label)
+        flt_layout.addWidget(flt_box)
+        flt_container = QWidget()
+        flt_container.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        flt_container.setLayout(flt_layout)
+        content2.addWidget(flt_container)
+        
+        lfo_layout = QVBoxLayout()
+        lfo_label = QLabel("LFO")
+        lfo_label.setMaximumHeight(40)
+        lfo_label.setAlignment(Qt.AlignCenter)
+        lfo_box = QGroupBox()
+        lfo_layout.addWidget(lfo_label)
+        lfo_layout.addWidget(lfo_box)
+        lfo_container = QWidget()
+        lfo_container.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        lfo_container.setLayout(lfo_layout)
+        content2.addWidget(lfo_container)
 
 
     def change_size(self, text):
